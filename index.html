@@ -8,7 +8,7 @@
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Syne:wght@700;800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -347,16 +347,32 @@
             -webkit-tap-highlight-color: transparent;
         }
         .product-card.reveal { opacity: 1; transform: translateY(0); }
-        .img-wrapper {
-            width: 100%; max-width: 300px; aspect-ratio: 1 / 1;
-            display: flex; align-items: center; justify-content: center;
-        }
-        .product-img {
-            width: 100%; height: 100%; object-fit: contain;
-            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5)); transition: transform 0.5s ease;
-        }
         
-        /* --- THUMBNAILS / SLIDER STYLES --- */
+        /* --- MOBILE SLIDER / DESKTOP STACK (Unified Wrapper) --- */
+        .img-wrapper {
+            width: 100%;
+            max-width: 300px;
+            aspect-ratio: 1 / 1;
+            /* Mobile Default: Horizontal Slider */
+            display: flex; 
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -ms-overflow-style: none; /* Hide scrollbar IE/Edge */
+            scrollbar-width: none; /* Hide scrollbar Firefox */
+        }
+        .img-wrapper::-webkit-scrollbar { display: none; /* Hide scrollbar Chrome/Safari */ }
+
+        .product-img {
+            min-width: 100%; /* Ensure each image takes full width on mobile */
+            height: 100%;
+            object-fit: contain;
+            scroll-snap-align: center;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+            transition: transform 0.5s ease;
+        }
+
+        /* --- THUMBNAILS --- */
         .thumbs-row {
             display: flex;
             gap: 10px;
@@ -410,6 +426,134 @@
         }
         .product-card:hover .buy-btn { opacity: 1; transform: translateY(0); }
         .buy-btn:hover { background: #fff; color: #000; border-color: #fff; }
+
+        /* --- ARCHIVE --- */
+        .archive-section {
+            width: 100%; padding: 5rem 0; background: var(--bg-color);
+            position: relative; z-index: 60;
+        }
+        .archive-card {
+            display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+            opacity: 0.5; filter: grayscale(100%); transition: all 0.3s ease;
+            position: relative;
+        }
+        .archive-card:hover { opacity: 0.8; filter: grayscale(0%); }
+        .archive-status {
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.7rem; color: #ff4d4d; border: 1px solid #ff4d4d;
+            padding: 2px 6px; text-transform: uppercase; letter-spacing: 0.1em;
+            margin-top: 10px;
+        }
+        .section-title-right {
+            position: absolute; right: 2rem; top: 50%; transform: translateY(-50%) rotate(180deg);
+            writing-mode: vertical-rl; margin: 0; font-family: 'Syne', sans-serif;
+            font-size: 1.5rem; font-weight: 700; letter-spacing: 0.2em;
+            color: rgba(255, 255, 255, 0.2); text-transform: lowercase;
+        }
+
+        /* --- MANIFESTO --- */
+        .manifesto-section {
+            width: 100%; padding: 6rem 2rem; box-sizing: border-box;
+            max-width: 800px; margin: 0 auto; text-align: left;
+            position: relative; z-index: 60; background: var(--bg-color);
+        }
+        .manifesto-title {
+            font-family: 'Courier Prime', monospace; font-size: 1.5rem; 
+            margin-bottom: 2rem; color: #fff; letter-spacing: -0.05em;
+        }
+        .manifesto-text {
+            font-family: 'Courier Prime', monospace; font-size: 1rem; 
+            color: rgba(255,255,255,0.7); line-height: 1.8;
+        }
+
+        /* --- ENHANCED TIMELINE (ACCORDION) --- */
+        .timeline-section {
+            width: 100%; padding: 8rem 2rem; 
+            display: flex; justify-content: center; 
+            position: relative; z-index: 60;
+            box-sizing: border-box;
+        }
+        .timeline-container {
+            position: relative; display: flex; flex-direction: column; gap: 2rem;
+            border-left: 1px solid rgba(255, 255, 255, 0.1); padding-left: 2rem;
+            width: 100%; max-width: 600px;
+        }
+        /* Glowing Line */
+        .timeline-container::before {
+            content: ''; position: absolute; top: 0; left: -1px; width: 1px; height: 100%;
+            background: linear-gradient(to bottom, transparent, var(--shimmer-color), transparent);
+            opacity: 0.5;
+        }
+        
+        .timeline-node {
+            position: relative; opacity: 0; transform: translateX(20px);
+            transition: all 0.6s ease; cursor: pointer;
+        }
+        .timeline-node.reveal { opacity: 1; transform: translateX(0); }
+        
+        /* Node Dot */
+        .timeline-node::before {
+            content: ''; position: absolute; left: -2.35rem; top: 0.5rem;
+            width: 10px; height: 10px; background: var(--bg-color);
+            border: 1px solid var(--shimmer-color); border-radius: 50%;
+            transition: all 0.3s ease; z-index: 2;
+        }
+        .timeline-node:hover::before, .timeline-node.active::before {
+            background: var(--shimmer-color);
+            box-shadow: 0 0 15px var(--shimmer-color);
+            transform: scale(1.2);
+        }
+
+        .timeline-header {
+            display: flex; align-items: center; justify-content: space-between;
+        }
+
+        .timeline-year {
+            font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800;
+            color: #fff; margin: 0; line-height: 1; transition: color 0.3s ease;
+        }
+        .timeline-node.active .timeline-year { color: var(--shimmer-color); }
+
+        .timeline-subtitle {
+            font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.5); margin-left: 1rem;
+        }
+
+        .timeline-icon {
+            font-size: 1.2rem; color: rgba(255,255,255,0.5);
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        .timeline-node.active .timeline-icon {
+            transform: rotate(45deg); color: var(--shimmer-color);
+        }
+
+        .timeline-body {
+            max-height: 0; overflow: hidden; transition: max-height 0.4s ease;
+        }
+        .timeline-desc {
+            font-family: 'Courier Prime', monospace; font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.7); margin-top: 1rem; line-height: 1.6;
+            border-left: 1px solid rgba(255,255,255,0.1); padding-left: 1rem;
+        }
+
+        /* --- SIGHTINGS --- */
+        .sightings-section {
+            width: 100%; padding: 5rem 0; position: relative; z-index: 60;
+        }
+        .sightings-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            width: 100%; opacity: 0.8;
+        }
+        .sighting-item {
+            aspect-ratio: 1/1; background: #111; border: 1px solid rgba(255,255,255,0.05);
+            display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden;
+        }
+        .sighting-img {
+            width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(1.2);
+            transition: all 0.3s ease;
+        }
+        .sighting-item:hover .sighting-img { filter: grayscale(0%); transform: scale(1.05); }
 
         /* VISION SECTION */
         .vision-section {
@@ -528,10 +672,43 @@
         @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
         /* --------------------------------- */
+        /* --- DESKTOP SPECIFIC OVERRIDES --- */
+        /* --------------------------------- */
+        @media (min-width: 901px) {
+            .img-wrapper {
+                display: grid; /* Stack images */
+                place-items: center;
+                overflow: visible; /* Allow hover zoom to go outside bounds */
+                scroll-snap-type: none; /* Disable scroll logic */
+            }
+
+            .product-img {
+                grid-area: 1 / 1; /* All images in same cell */
+                min-width: auto;
+                width: 100%;
+                opacity: 0; /* Hidden by default */
+                transition: opacity 0.4s ease, transform 0.5s ease;
+                pointer-events: none;
+            }
+
+            .product-img.active {
+                opacity: 1;
+                pointer-events: auto;
+                z-index: 2;
+                position: relative;
+            }
+
+            .product-card:hover .product-img.active {
+                transform: scale(1.08) rotate(-3deg);
+            }
+        }
+
+        /* --------------------------------- */
         /* --- MOBILE SPECIFIC STYLES --- */
         /* --------------------------------- */
         @media (max-width: 1100px) {
             .product-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+            .sightings-grid { grid-template-columns: repeat(2, 1fr); }
         }
 
         @media (max-width: 900px) {
@@ -541,6 +718,7 @@
             .best-sellers { height: auto; min-height: 100vh; padding: 120px 0 80px 0; }
             .product-grid { grid-template-columns: 1fr; gap: 5rem; width: 90%; }
             .section-title { display: none; }
+            .section-title-right { display: none; }
             
             /* Typography Scale */
             .marquee-item { font-size: 3rem; }
@@ -576,7 +754,6 @@
                 max-width: 350px; 
                 height: auto;
                 max-height: 60vh; 
-                
                 background: var(--glass-bg);
                 border: 1px solid var(--border-color);
                 border-radius: 12px;
@@ -630,7 +807,10 @@
             
             <div class="product-card" data-id="1" data-name="Corteiz Air Max 95" data-price="555.00" data-img="img/Best-seller-1.png">
                 <div class="img-wrapper">
-                    <img src="img/Best-seller-1.png" class="product-img" alt="Corteiz Air Max 95">
+                    <img src="img/Best-seller-1.png" class="product-img active" alt="Corteiz Air Max 95">
+                    <img src="img/Corteiz Air Max 95.png" class="product-img" alt="Corteiz Air Max 95">
+                    <img src="img/Corteiz Air Max 95 1.png" class="product-img" alt="Corteiz Air Max 95">
+                    <img src="img/Corteiz Air Max 95 2.png" class="product-img" alt="Corteiz Air Max 95">
                 </div>
                 <div class="thumbs-row">
                     <img src="img/Best-seller-1.png" class="thumb-img active" onclick="switchImg(this)">
@@ -647,7 +827,10 @@
 
             <div class="product-card" data-id="2" data-name="Air Force 1 '07 JA" data-price="125.00" data-img="img/Best-seller-2.png">
                 <div class="img-wrapper">
-                    <img src="img/Best-seller-2.png" class="product-img" alt="Air Force 1 '07 JA">
+                    <img src="img/Best-seller-2.png" class="product-img active" alt="Air Force 1 '07 JA">
+                    <img src="img/Air Force 1 '07 JA.png" class="product-img" alt="Air Force 1 '07 JA">
+                    <img src="img/Air Force 1 '07 JA 1.png" class="product-img" alt="Air Force 1 '07 JA">
+                    <img src="img/Air Force 1 '07 JA 2.png" class="product-img" alt="Air Force 1 '07 JA">
                 </div>
                 <div class="thumbs-row">
                     <img src="img/Best-seller-2.png" class="thumb-img active" onclick="switchImg(this)">
@@ -664,7 +847,10 @@
 
             <div class="product-card" data-id="3" data-name="Nike Mind 001" data-price="95.00" data-img="img/Best-seller-3.png">
                 <div class="img-wrapper">
-                    <img src="img/Best-seller-3.png" class="product-img" alt="Nike Mind 001">
+                    <img src="img/Best-seller-3.png" class="product-img active" alt="Nike Mind 001">
+                    <img src="img/Nike Mind 001.png" class="product-img" alt="Nike Mind 001">
+                    <img src="img/Nike Mind 001 1.png" class="product-img" alt="Nike Mind 001">
+                    <img src="img/Nike Mind 001 2.png" class="product-img" alt="Nike Mind 001">
                 </div>
                 <div class="thumbs-row">
                     <img src="img/Best-seller-3.png" class="thumb-img active" onclick="switchImg(this)">
@@ -682,11 +868,110 @@
         </div>
     </section>
 
+    <section class="archive-section">
+        <h2 class="section-title-right">the archive.</h2>
+        <div class="product-grid">
+            <div class="archive-card">
+                <div class="img-wrapper" style="opacity: 0.5;">
+                    <img src="img/Best-seller-1.png" class="product-img active" style="filter: grayscale(100%);">
+                </div>
+                <h2 class="product-name" style="font-size: 1rem; color: #999;">Project Alpha</h2>
+                <span class="archive-status">TERMINATED 2023</span>
+            </div>
+            <div class="archive-card">
+                <div class="img-wrapper" style="opacity: 0.5;">
+                    <img src="img/Best-seller-2.png" class="product-img active" style="filter: grayscale(100%);">
+                </div>
+                <h2 class="product-name" style="font-size: 1rem; color: #999;">Proto-Type 00</h2>
+                <span class="archive-status">TERMINATED 2022</span>
+            </div>
+            <div class="archive-card">
+                <div class="img-wrapper" style="opacity: 0.5;">
+                    <img src="img/Best-seller-3.png" class="product-img active" style="filter: grayscale(100%);">
+                </div>
+                <h2 class="product-name" style="font-size: 1rem; color: #999;">Core Shell</h2>
+                <span class="archive-status">TERMINATED 2021</span>
+            </div>
+        </div>
+    </section>
+
     <section class="vision-section" id="visionSection">
         <div class="vision-bg" id="visionBg"></div>
         <div class="vision-content">
             <h2 class="vision-title">Defining<br>Culture.</h2>
             <p class="vision-subtitle">Not for everyone.</p>
+        </div>
+    </section>
+
+    <section class="manifesto-section">
+        <h2 class="manifesto-title">ORIGIN // 001</h2>
+        <div class="manifesto-text">
+            We didn't start in a boardroom. We started in the margins. <br><br>
+            Flipper began as an experiment in 2021—a reaction against mass-produced noise. 
+            We wanted gear that spoke the language of the underground. 
+            What started as 50 pairs of shoes in a basement has become a global signal for those who know.
+            <br><br>
+            We don't look back, but we never forget where we came from.
+            <br><br>
+            <strong style="color: var(--shimmer-color);">// Welcome to the resistance.</strong>
+        </div>
+    </section>
+
+    <section class="timeline-section">
+        <div class="timeline-container">
+            
+            <div class="timeline-node">
+                <div class="timeline-header">
+                    <div>
+                        <h3 class="timeline-year">2024</h3>
+                        <span class="timeline-subtitle">The Protocol Launch</span>
+                    </div>
+                    <span class="timeline-icon">+</span>
+                </div>
+                <div class="timeline-body">
+                    <p class="timeline-desc">Standardizing the resistance. The new era begins with global synchronization and encrypted drops.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node">
+                <div class="timeline-header">
+                    <div>
+                        <h3 class="timeline-year">2023</h3>
+                        <span class="timeline-subtitle">Global Expansion</span>
+                    </div>
+                    <span class="timeline-icon">+</span>
+                </div>
+                <div class="timeline-body">
+                    <p class="timeline-desc">The network grows. First international safehouse established in Shibuya, Tokyo. Membership doubles overnight.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node">
+                <div class="timeline-header">
+                    <div>
+                        <h3 class="timeline-year">2021</h3>
+                        <span class="timeline-subtitle">First Drop</span>
+                    </div>
+                    <span class="timeline-icon">+</span>
+                </div>
+                <div class="timeline-body">
+                    <p class="timeline-desc">50 pairs. No marketing. Zero noise. Sold out in 4 seconds. The signal was received.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node">
+                <div class="timeline-header">
+                    <div>
+                        <h3 class="timeline-year">2020</h3>
+                        <span class="timeline-subtitle">Concept Phase</span>
+                    </div>
+                    <span class="timeline-icon">+</span>
+                </div>
+                <div class="timeline-body">
+                    <p class="timeline-desc">The initial signal. Encrypted channels established. Flipper is born in the dark.</p>
+                </div>
+            </div>
+
         </div>
     </section>
 
@@ -696,6 +981,16 @@
             <span class="marquee-item">Limited Quantity — Worldwide Shipping — No Restocks — </span>
             <span class="marquee-item">Limited Quantity — Worldwide Shipping — No Restocks — </span>
             <span class="marquee-item">Limited Quantity — Worldwide Shipping — No Restocks — </span>
+        </div>
+    </section>
+
+    <section class="sightings-section">
+        <h2 class="section-title">sightings.</h2>
+        <div class="sightings-grid">
+            <div class="sighting-item"><img src="img/Best-seller-1.png" class="sighting-img"></div>
+            <div class="sighting-item"><img src="img/Best-seller-2.png" class="sighting-img"></div>
+            <div class="sighting-item"><img src="img/Best-seller-3.png" class="sighting-img"></div>
+            <div class="sighting-item"><img src="img/Corteiz Air Max 95.png" class="sighting-img"></div>
         </div>
     </section>
 
@@ -762,19 +1057,25 @@
 
         /* --- IMAGE SWITCHER LOGIC --- */
         window.switchImg = (thumb) => {
-            // 1. Get the new image source
-            const newSrc = thumb.src;
-            
-            // 2. Find the parent card
             const card = thumb.closest('.product-card');
             
-            // 3. Find the main image inside that card
-            const mainImg = card.querySelector('.product-img');
+            // 1. Get index of clicked thumbnail
+            const thumbIndex = Array.from(thumb.parentElement.children).indexOf(thumb);
             
-            // 4. Update the main image
-            mainImg.src = newSrc;
+            // 2. Desktop Logic: Toggle 'active' class
+            const images = card.querySelectorAll('.img-wrapper .product-img');
+            images.forEach(img => img.classList.remove('active'));
+            if(images[thumbIndex]) images[thumbIndex].classList.add('active');
+
+            // 3. Mobile Logic: Scroll to correct slide
+            const wrapper = card.querySelector('.img-wrapper');
+            const width = wrapper.offsetWidth;
+            wrapper.scrollTo({
+                left: width * thumbIndex,
+                behavior: 'smooth'
+            });
             
-            // 5. Update active styling on thumbnails
+            // 4. Update Thumbnails active state
             card.querySelectorAll('.thumb-img').forEach(t => t.classList.remove('active'));
             thumb.classList.add('active');
         };
@@ -844,8 +1145,7 @@
             const id = parseInt(card.dataset.id);
             const exists = cart.find(i => i.id === id);
 
-            // Use the original data-img for cart thumbnails (Best-seller image)
-            // regardless of what is currently displayed in the main view
+            // Use data-img as the consistent cart thumbnail
             const originalImg = card.dataset.img; 
 
             if (exists) {
@@ -960,6 +1260,9 @@
         }, { threshold: 0.15 });
 
         document.querySelectorAll('.product-card').forEach(card => observer.observe(card));
+        
+        // Add observation for timeline nodes
+        document.querySelectorAll('.timeline-node').forEach(node => observer.observe(node));
 
         document.querySelectorAll('.protocol-header').forEach(h => {
             h.addEventListener('click', () => {
@@ -967,6 +1270,30 @@
                 const isActive = item.classList.contains('active');
                 document.querySelectorAll('.protocol-item').forEach(i => i.classList.remove('active'));
                 if (!isActive) item.classList.add('active');
+            });
+        });
+
+        /* --- TIMELINE ACCORDION LOGIC --- */
+        document.querySelectorAll('.timeline-node').forEach(node => {
+            node.addEventListener('click', () => {
+                // Toggle active class
+                node.classList.toggle('active');
+                
+                // Animate height
+                const body = node.querySelector('.timeline-body');
+                if (node.classList.contains('active')) {
+                    body.style.maxHeight = body.scrollHeight + "px";
+                } else {
+                    body.style.maxHeight = 0;
+                }
+                
+                // Optional: Close others (Accordion style)
+                document.querySelectorAll('.timeline-node').forEach(other => {
+                    if (other !== node && other.classList.contains('active')) {
+                        other.classList.remove('active');
+                        other.querySelector('.timeline-body').style.maxHeight = 0;
+                    }
+                });
             });
         });
 
