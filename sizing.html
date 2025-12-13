@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Flipper | Size Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Syne:wght@700;800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="cult-mode">
+    <div class="noise-overlay"></div>
+    <div class="scanline"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-circle" id="cursorCircle"></div>
+
+    <nav class="nav-header visible" style="opacity: 1; transform: none; background: var(--bg-color);">
+        <a href="index.html" class="nav-logo" data-value="flipper.">flipper.</a>
+        <div class="nav-links-container">
+            <a href="index.html" class="nav-link" data-value="SUPPLY">SUPPLY</a>
+            <button class="nav-link" id="cartBtn" data-value="CACHE (0)">CACHE (0)</button>
+            <div class="cart-dropdown" id="cartDropdown">
+                <div class="cart-header">
+                    <h3 class="cart-title">CACHE CONTENTS</h3>
+                    <button class="close-cart-text" id="closeCartBtn">ABORT</button>
+                </div>
+                <div class="cart-items" id="cartItems"><div class="empty-msg">CACHE IS EMPTY.</div></div>
+                <div class="cart-footer">
+                    <div class="total-row"><span>VALUE</span><span id="cartTotal">$0.00</span></div>
+                    <button class="checkout-btn" data-value="INITIATE TRANSFER">INITIATE TRANSFER</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        <div class="page-hero">
+            <h1 class="page-title" data-value="SIZE GUIDE">SIZE<br>GUIDE</h1>
+            <div class="page-line"></div>
+        </div>
+
+        <div class="text-content">
+            <p>
+                Our equipment is built on bespoke lasts. While generally true to size, we recommend sizing up 
+                if you have a wide foot or prefer a looser fit. 
+                <br><br>
+                Measurements below are in centimeters (CM).
+            </p>
+
+            <div class="table-container">
+                <table class="size-table">
+                    <thead>
+                        <tr>
+                            <th data-value="US MEN">US MEN</th>
+                            <th data-value="UK">UK</th>
+                            <th data-value="EU">EU</th>
+                            <th data-value="CM (Heel to Toe)">CM (Heel to Toe)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>7</td><td>6</td><td>40</td><td>25.0</td></tr>
+                        <tr><td>8</td><td>7</td><td>41</td><td>26.0</td></tr>
+                        <tr><td>9</td><td>8</td><td>42.5</td><td>27.0</td></tr>
+                        <tr><td>10</td><td>9</td><td>44</td><td>28.0</td></tr>
+                        <tr><td>11</td><td>10</td><td>45</td><td>29.0</td></tr>
+                        <tr><td>12</td><td>11</td><td>46</td><td>30.0</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 data-value="HOW TO MEASURE">HOW TO MEASURE</h3>
+            <p>
+                1. Place a piece of paper on the floor against a wall.<br>
+                2. Stand on the paper with your heel against the wall.<br>
+                3. Mark the tip of your longest toe.<br>
+                4. Measure from the edge of the paper to the mark.
+            </p>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h2 class="footer-logo">flipper.</h2>
+                <p class="footer-tagline">DEFINING CULTURE.<br>NOT FOR EVERYONE.</p>
+                <span class="footer-copy">© 2024 Flipper Inc. // EST. 2021</span>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-heading">PROTOCOL</h4>
+                <a href="shipping.html" class="footer-link" data-value="SHIPPING">Shipping</a>
+                <a href="returns.html" class="footer-link" data-value="RETURNS">Returns</a>
+                <a href="sizing.html" class="footer-link" data-value="SIZING">Sizing</a>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-heading">NETWORK</h4>
+                <a href="#" class="footer-link" data-value="INSTAGRAM">Instagram</a>
+                <a href="#" class="footer-link" data-value="TWITTER">Twitter</a>
+                <a href="#" class="footer-link" data-value="DISCORD">Discord</a>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-heading">STATUS</h4>
+                <div class="status-indicator"><span class="status-dot"></span><span>SYSTEM ONLINE</span></div>
+                <p class="footer-location">SECURE CONNECTION<br>NODE: CASABLANCA</p>
+            </div>
+        </div>
+        <div class="footer-bottom"><h1 class="watermark-text">FLIPPER</h1></div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

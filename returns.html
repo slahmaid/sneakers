@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Flipper | Returns Policy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Syne:wght@700;800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="cult-mode">
+    <div class="noise-overlay"></div>
+    <div class="scanline"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-circle" id="cursorCircle"></div>
+
+    <nav class="nav-header visible" style="opacity: 1; transform: none; background: var(--bg-color);">
+        <a href="index.html" class="nav-logo" data-value="flipper.">flipper.</a>
+        <div class="nav-links-container">
+            <a href="index.html" class="nav-link" data-value="SUPPLY">SUPPLY</a>
+            <button class="nav-link" id="cartBtn" data-value="CACHE (0)">CACHE (0)</button>
+            <div class="cart-dropdown" id="cartDropdown">
+                <div class="cart-header">
+                    <h3 class="cart-title">CACHE CONTENTS</h3>
+                    <button class="close-cart-text" id="closeCartBtn">ABORT</button>
+                </div>
+                <div class="cart-items" id="cartItems"><div class="empty-msg">CACHE IS EMPTY.</div></div>
+                <div class="cart-footer">
+                    <div class="total-row"><span>VALUE</span><span id="cartTotal">$0.00</span></div>
+                    <button class="checkout-btn" data-value="INITIATE TRANSFER">INITIATE TRANSFER</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        <div class="page-hero">
+            <h1 class="page-title" data-value="RETURNS POLICY">RETURNS<br>POLICY</h1>
+            <div class="page-line"></div>
+        </div>
+
+        <div class="text-content">
+            <div class="alert-box">
+                // NOTICE: ALL SALES ARE FINAL ON LIMITED DROPS
+            </div>
+
+            <h3 data-value="01 // THE PHILOSOPHY">01 // THE PHILOSOPHY</h3>
+            <p>
+                Flipper drops are limited events. Once an asset is secured, it is yours. 
+                We do not offer refunds or exchanges for "change of mind" or incorrect sizing selection. 
+                Check the measurements. Commit to the purchase.
+            </p>
+
+            <h3 data-value="02 // DEFECTS & ERRORS">02 // DEFECTS & ERRORS</h3>
+            <p>
+                In the rare event of a manufacturing anomaly or a dispatch error (wrong item received), 
+                you must initiate the "Correction Protocol" within 72 hours of delivery.
+                <br><br>
+                Email <strong>support@flipper.com</strong> with:
+                <br>1. Node ID (Order Number)
+                <br>2. Photographic Evidence
+                <br>3. Original Containment
+            </p>
+
+            <h3 data-value="03 // CHARGEBACKS">03 // CHARGEBACKS</h3>
+            <p>
+                Any fraudulent chargebacks will result in a permanent blacklist from all future drops. 
+                Your IP and shipping address will be banned from the network.
+            </p>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h2 class="footer-logo">flipper.</h2>
+                <p class="footer-tagline">DEFINING CULTURE.<br>NOT FOR EVERYONE.</p>
+                <span class="footer-copy">© 2024 Flipper Inc. // EST. 2021</span>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-heading">PROTOCOL</h4>
+                <a href="shipping.html" class="footer-link" data-value="SHIPPING">Shipping</a>
+                <a href="returns.html" class="footer-link" data-value="RETURNS">Returns</a>
+                <a href="sizing.html" class="footer-link" data-value="SIZING">Sizing</a>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-heading">NETWORK</h4>
+                <a href="#" class="footer-link" data-value="INSTAGRAM">Instagram</a>
+                <a href="#" class="footer-link" data-value="TWITTER">Twitter</a>
+                <a href="#" class="footer-link" data-value="DISCORD">Discord</a>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-heading">STATUS</h4>
+                <div class="status-indicator"><span class="status-dot"></span><span>SYSTEM ONLINE</span></div>
+                <p class="footer-location">SECURE CONNECTION<br>NODE: CASABLANCA</p>
+            </div>
+        </div>
+        <div class="footer-bottom"><h1 class="watermark-text">FLIPPER</h1></div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

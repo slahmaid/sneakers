@@ -3,1044 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="description" content="Flipper - Exclusive drops, limited edition footwear and apparel. Defining culture.">
-    <title>Flipper | Exclusive Drop</title>
-    
+    <meta name="description" content="Flipper - Exclusive drops. Defining culture.">
+    <title>Flipper | Underground Protocol</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Syne:wght@700;800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --base-color: #6b21a8;
-            --shimmer-color: #ff5ac4;
-            --bg-color: #0b0b10;
-            --text-color: #ffffff;
-            --glass-bg: rgba(15, 15, 20, 0.90);
-            --border-color: rgba(255, 255, 255, 0.1);
-        }
-
-        html { 
-            scroll-behavior: smooth; 
-            overflow-x: hidden; 
-        }
-
-        body {
-            margin: 0;
-            background: var(--bg-color);
-            font-family: 'Space Grotesk', sans-serif;
-            color: var(--text-color);
-            overflow-x: hidden;
-            width: 100%;
-            -webkit-tap-highlight-color: transparent; 
-        }
-
-        /* --- HEADER NAVIGATION --- */
-        .nav-header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 1.5rem 3rem; 
-            display: flex;
-            justify-content: space-between; 
-            align-items: center;
-            z-index: 100;
-            opacity: 0;
-            transform: translateY(-20px);
-            transition: all 0.5s ease;
-            box-sizing: border-box;
-            pointer-events: none;
-            background: transparent;
-        }
-        
-        .nav-header.visible {
-            opacity: 1;
-            transform: translateY(0);
-            pointer-events: auto;
-        }
-
-        .nav-logo {
-            font-family: 'Syne', sans-serif;
-            font-weight: 800;
-            font-size: 1.5rem;
-            color: #fff;
-            text-transform: lowercase;
-            text-decoration: none;
-            letter-spacing: -0.04em;
-        }
-
-        .nav-links-container {
-            display: flex;
-            gap: 2rem;
-            align-items: center;
-            position: relative; 
-        }
-
-        .nav-link {
-            color: #fff;
-            text-decoration: none;
-            text-transform: uppercase;
-            font-size: 0.9rem;
-            letter-spacing: 0.1em;
-            font-weight: 600;
-            transition: color 0.3s ease;
-            cursor: pointer;
-            background: transparent;
-            border: none;
-            padding: 10px; 
-            font-family: inherit;
-        }
-        
-        .nav-link:hover, .nav-link.active {
-            color: var(--shimmer-color);
-        }
-
-        /* --- CART DROPDOWN --- */
-        .cart-dropdown {
-            position: absolute;
-            top: 150%; 
-            right: 0;
-            width: 380px;
-            background: var(--glass-bg);
-            backdrop-filter: blur(25px);
-            -webkit-backdrop-filter: blur(25px);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-            padding: 1.5rem;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(-10px) scale(0.98);
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            transform-origin: top right;
-            display: flex;
-            flex-direction: column;
-            max-height: 70vh;
-            z-index: 200;
-        }
-
-        .cart-dropdown.open {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0) scale(1);
-        }
-
-        .cart-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 1rem;
-            margin-bottom: 1rem;
-        }
-
-        .cart-title {
-            font-family: 'Syne', sans-serif;
-            font-size: 1rem;
-            font-weight: 700;
-            margin: 0;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .close-cart-text {
-            font-size: 0.75rem;
-            color: rgba(255,255,255,0.5);
-            background: transparent;
-            border: none;
-            cursor: pointer;
-        }
-
-        .cart-items {
-            flex: 1;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-            padding-right: 0.5rem; 
-            -webkit-overflow-scrolling: touch; 
-        }
-
-        .cart-items::-webkit-scrollbar { width: 4px; }
-        .cart-items::-webkit-scrollbar-track { background: rgba(255,255,255,0.02); }
-        .cart-items::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
-
-        .cart-item {
-            display: flex;
-            gap: 1rem;
-            align-items: center;
-            animation: fadeIn 0.3s ease;
-        }
-
-        .cart-img {
-            width: 60px;
-            height: 60px;
-            object-fit: contain;
-            background: rgba(255,255,255,0.03);
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-        }
-
-        .cart-details { flex: 1; }
-
-        .cart-name {
-            font-family: 'Syne', sans-serif;
-            font-size: 0.9rem;
-            font-weight: 700;
-            margin: 0 0 0.2rem 0;
-            color: #fff;
-        }
-
-        .cart-price {
-            font-size: 0.8rem;
-            color: rgba(255,255,255,0.6);
-            margin: 0 0 0.5rem 0;
-        }
-
-        .qty-selector {
-            display: flex;
-            align-items: center;
-            background: rgba(255,255,255,0.05);
-            border-radius: 4px;
-            width: fit-content;
-            border: 1px solid var(--border-color);
-        }
-
-        .qty-btn {
-            background: transparent;
-            border: none;
-            color: #fff;
-            width: 24px;
-            height: 24px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.9rem;
-            transition: background 0.2s;
-        }
-        .qty-btn:hover { background: rgba(255,255,255,0.1); }
-
-        .qty-val {
-            font-size: 0.8rem;
-            padding: 0 8px;
-            font-weight: 600;
-            min-width: 15px;
-            text-align: center;
-        }
-
-        .delete-btn {
-            background: transparent;
-            border: none;
-            color: rgba(255,255,255,0.3);
-            cursor: pointer;
-            padding: 8px; 
-            transition: color 0.3s;
-            display: flex;
-            align-items: center;
-        }
-        .delete-btn:hover { color: #ff4d4d; }
-
-        .cart-footer {
-            border-top: 1px solid var(--border-color);
-            padding-top: 1rem;
-            margin-top: 1rem;
-        }
-
-        .total-row {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 1rem;
-            font-family: 'Syne', sans-serif;
-            font-weight: 700;
-            font-size: 1.1rem;
-        }
-
-        .checkout-btn {
-            width: 100%;
-            padding: 1rem;
-            background: #fff;
-            color: #000;
-            border: none;
-            border-radius: 6px;
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-        .checkout-btn:hover {
-            background: var(--shimmer-color);
-            box-shadow: 0 0 20px rgba(255, 90, 196, 0.4);
-            color: #fff;
-        }
-
-        .empty-msg {
-            text-align: center;
-            padding: 2rem 0;
-            color: rgba(255,255,255,0.4);
-            font-size: 0.9rem;
-        }
-
-        /* --- HERO & PAGE STYLES --- */
-        .logo-container {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
-            pointer-events: none; z-index: 50;
-            display: flex; align-items: center; justify-content: center;
-        }
-        .shimmer-logo {
-            font-family: 'Syne', sans-serif;
-            font-size: clamp(3rem, 15vw, 12rem); 
-            font-weight: 800;
-            line-height: 1; margin: 0; letter-spacing: -0.04em;
-            background: linear-gradient(90deg, var(--base-color) 0%, var(--shimmer-color) calc(50% + 25%/2), var(--base-color) 100%);
-            background-size: 200% 100%; -webkit-background-clip: text; background-clip: text;
-            color: transparent; -webkit-text-fill-color: transparent;
-            animation: shimmer 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-        }
-        .scroll-wrapper {
-            position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%);
-            display: flex; flex-direction: column; align-items: center; gap: 1rem;
-            z-index: 40; transition: opacity 0.3s ease;
-        }
-        .scroll-text {
-            writing-mode: vertical-rl; text-orientation: mixed; font-size: 0.75rem;
-            letter-spacing: 0.3em; text-transform: uppercase; font-weight: 500;
-            color: rgba(255, 255, 255, 0.5); animation: pulse 2s infinite;
-        }
-        .scroll-line {
-            width: 1px; height: 80px; background: rgba(255, 255, 255, 0.1);
-            position: relative; overflow: hidden;
-        }
-        .scroll-line::after {
-            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(to bottom, transparent, var(--shimmer-color), transparent);
-            transform: translateY(-100%); animation: drop 2s cubic-bezier(0.4, 0.26, 0, 0.97) infinite;
-        }
-
-        /* PRODUCT SECTIONS */
-        .best-sellers {
-            min-height: 100vh; width: 100%; margin-top: 100vh;
-            display: flex; justify-content: center; align-items: center;
-            position: relative; box-sizing: border-box; padding: 5rem 0;
-            background: var(--bg-color); z-index: 60; 
-        }
-        .section-title {
-            position: absolute; left: 2rem; top: 50%; transform: translateY(-50%) rotate(180deg);
-            writing-mode: vertical-rl; margin: 0; font-family: 'Syne', sans-serif;
-            font-size: 1.5rem; font-weight: 700; letter-spacing: 0.2em;
-            color: rgba(255, 255, 255, 0.2); text-transform: lowercase;
-        }
-        .product-grid {
-            display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; 
-            width: 80%; max-width: 1200px; margin: 0 auto;
-        }
-        .product-card {
-            display: flex; flex-direction: column; gap: 0.5rem;
-            align-items: center;
-            text-align: center; background: transparent; border: none; padding: 1rem 0;
-            cursor: pointer; opacity: 0; transform: translateY(50px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .product-card.reveal { opacity: 1; transform: translateY(0); }
-        
-        /* --- MOBILE SLIDER / DESKTOP STACK (Unified Wrapper) --- */
-        .img-wrapper {
-            width: 100%;
-            max-width: 300px;
-            aspect-ratio: 1 / 1;
-            /* Mobile Default: Horizontal Slider */
-            display: flex; 
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            scroll-behavior: smooth;
-            -ms-overflow-style: none; /* Hide scrollbar IE/Edge */
-            scrollbar-width: none; /* Hide scrollbar Firefox */
-        }
-        .img-wrapper::-webkit-scrollbar { display: none; /* Hide scrollbar Chrome/Safari */ }
-
-        .product-img {
-            min-width: 100%; /* Ensure each image takes full width on mobile */
-            height: 100%;
-            object-fit: contain;
-            scroll-snap-align: center;
-            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
-            transition: transform 0.5s ease;
-        }
-
-        /* --- THUMBNAILS --- */
-        .thumbs-row {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            margin-top: -20px;
-            margin-bottom: 1rem;
-            z-index: 5;
-            position: relative;
-            opacity: 0;
-            transform: translateY(10px);
-            transition: all 0.3s ease;
-        }
-
-        .product-card:hover .thumbs-row {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .thumb-img {
-            width: 45px;
-            height: 45px;
-            object-fit: contain;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid transparent;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .thumb-img:hover, .thumb-img.active {
-            border-color: var(--shimmer-color);
-            background: rgba(255, 255, 255, 0.1);
-            transform: scale(1.1);
-        }
-
-        .product-name {
-            font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 700;
-            color: #fff; margin: 0; line-height: 1.2; transition: color 0.3s ease;
-        }
-        .product-card:hover .product-name { color: var(--shimmer-color); }
-        .product-price {
-            font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem;
-            color: rgba(255, 255, 255, 0.7); margin: 0;
-        }
-        .buy-btn {
-            margin-top: 0.5rem; padding: 0.8rem 2.5rem;
-            border: 1px solid rgba(255,255,255,0.3); background: transparent;
-            color: #fff; font-family: 'Space Grotesk', sans-serif; text-transform: uppercase;
-            font-size: 0.8rem; cursor: pointer; opacity: 0;
-            transform: translateY(10px); transition: all 0.3s ease;
-        }
-        .product-card:hover .buy-btn { opacity: 1; transform: translateY(0); }
-        .buy-btn:hover { background: #fff; color: #000; border-color: #fff; }
-
-        /* --- ARCHIVE --- */
-        .archive-section {
-            width: 100%; padding: 5rem 0; background: var(--bg-color);
-            position: relative; z-index: 60;
-        }
-        .archive-card {
-            display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
-            opacity: 0.5; filter: grayscale(100%); transition: all 0.3s ease;
-            position: relative;
-        }
-        .archive-card:hover { opacity: 0.8; filter: grayscale(0%); }
-        .archive-status {
-            font-family: 'Courier Prime', monospace;
-            font-size: 0.7rem; color: #ff4d4d; border: 1px solid #ff4d4d;
-            padding: 2px 6px; text-transform: uppercase; letter-spacing: 0.1em;
-            margin-top: 10px;
-        }
-        .section-title-right {
-            position: absolute; right: 2rem; top: 50%; transform: translateY(-50%) rotate(180deg);
-            writing-mode: vertical-rl; margin: 0; font-family: 'Syne', sans-serif;
-            font-size: 1.5rem; font-weight: 700; letter-spacing: 0.2em;
-            color: rgba(255, 255, 255, 0.2); text-transform: lowercase;
-        }
-
-        /* --- MANIFESTO --- */
-        .manifesto-section {
-            width: 100%; padding: 6rem 2rem; box-sizing: border-box;
-            max-width: 800px; margin: 0 auto; text-align: left;
-            position: relative; z-index: 60; background: var(--bg-color);
-        }
-        .manifesto-title {
-            font-family: 'Courier Prime', monospace; font-size: 1.5rem; 
-            margin-bottom: 2rem; color: #fff; letter-spacing: -0.05em;
-        }
-        .manifesto-text {
-            font-family: 'Courier Prime', monospace; font-size: 1rem; 
-            color: rgba(255,255,255,0.7); line-height: 1.8;
-        }
-
-        /* --- NEXT GEN TIMELINE (ACCORDION - FULL WIDTH & POLISHED) --- */
-        .timeline-section {
-            width: 100%; padding: 8rem 0; /* Full width padding */
-            display: flex; justify-content: center; 
-            position: relative; z-index: 60;
-            box-sizing: border-box;
-        }
-        .timeline-container {
-            position: relative; display: flex; flex-direction: column; gap: 3rem;
-            width: 90%; max-width: 1200px; 
-            border-left: 2px solid transparent;
-            background-image: linear-gradient(to bottom, transparent, rgba(255, 90, 196, 0.3) 10%, rgba(107, 33, 168, 0.3) 90%, transparent);
-            background-size: 2px 100%; background-repeat: no-repeat; background-position: left center;
-            padding-left: 2rem;
-        }
-        
-        .timeline-node {
-            position: relative; opacity: 0; transform: translateX(30px);
-            transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1); 
-            cursor: pointer;
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            padding: 2rem;
-            border-radius: 8px;
-            backdrop-filter: blur(10px);
-        }
-        .timeline-node.reveal { opacity: 1; transform: translateX(0); }
-        
-        /* Node Dot / Connector */
-        .timeline-node::before {
-            content: ''; position: absolute; left: -2.4rem; top: 2.5rem;
-            width: 12px; height: 12px; background: var(--bg-color);
-            border: 2px solid rgba(255, 255, 255, 0.2); border-radius: 50%;
-            transition: all 0.4s ease; z-index: 2;
-        }
-        
-        /* Hover & Active States */
-        .timeline-node:hover {
-            border-color: rgba(255, 90, 196, 0.3);
-            background: rgba(255, 255, 255, 0.04);
-        }
-        .timeline-node.active {
-            border-color: var(--shimmer-color);
-            background: rgba(255, 90, 196, 0.05);
-            box-shadow: 0 0 30px rgba(107, 33, 168, 0.2);
-        }
-        .timeline-node:hover::before, .timeline-node.active::before {
-            background: var(--shimmer-color);
-            border-color: var(--shimmer-color);
-            box-shadow: 0 0 15px var(--shimmer-color);
-            transform: scale(1.2);
-        }
-
-        .timeline-header {
-            display: flex; align-items: flex-start; justify-content: space-between;
-        }
-
-        .timeline-info { display: flex; flex-direction: column; }
-
-        /* Outline Typography Effect */
-        .timeline-year {
-            font-family: 'Syne', sans-serif; font-size: clamp(3rem, 5vw, 5rem); 
-            font-weight: 800; line-height: 0.8; margin: 0;
-            color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
-            transition: all 0.4s ease;
-        }
-        .timeline-node:hover .timeline-year, .timeline-node.active .timeline-year {
-            color: #fff; -webkit-text-stroke: 0;
-            text-shadow: 0 0 30px rgba(255, 90, 196, 0.5);
-        }
-
-        .timeline-subtitle {
-            font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem;
-            color: var(--shimmer-color); margin-top: 0.5rem; text-transform: uppercase;
-            letter-spacing: 0.1em; opacity: 0.8;
-        }
-
-        .timeline-icon {
-            font-size: 1.5rem; color: rgba(255,255,255,0.3);
-            transition: transform 0.4s ease, color 0.4s ease;
-        }
-        .timeline-node.active .timeline-icon {
-            transform: rotate(45deg); color: var(--shimmer-color);
-        }
-
-        .timeline-body {
-            max-height: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .timeline-desc {
-            font-family: 'Courier Prime', monospace; font-size: 1rem;
-            color: rgba(255, 255, 255, 0.7); margin-top: 2rem; line-height: 1.8;
-            max-width: 800px; 
-            padding-top: 1rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        /* --- NEW SECTION: THE HORIZON (COUNTDOWN) --- */
-        .horizon-section {
-            position: relative;
-            width: 100%;
-            min-height: 70vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            z-index: 60;
-            padding: 4rem 0;
-        }
-        .horizon-bg {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-image: url('img/Parallax-image.jpg');
-            background-size: cover;
-            background-position: center;
-            filter: blur(8px) brightness(0.4);
-            z-index: 1;
-        }
-        .horizon-content {
-            position: relative;
-            z-index: 2;
-            text-align: center;
-            width: 90%;
-            max-width: 1000px;
-        }
-        .horizon-title {
-            font-family: 'Syne', sans-serif;
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            font-weight: 800;
-            color: #fff;
-            margin: 0 0 1rem 0;
-            text-transform: uppercase;
-            letter-spacing: -0.02em;
-        }
-        .horizon-subtitle {
-            font-family: 'Courier Prime', monospace;
-            color: var(--shimmer-color);
-            margin-bottom: 3rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-        }
-        .countdown-wrapper {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-bottom: 4rem;
-            flex-wrap: wrap;
-        }
-        .time-unit {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .time-val {
-            font-family: 'Syne', sans-serif;
-            font-size: clamp(3rem, 8vw, 6rem);
-            font-weight: 700;
-            color: transparent;
-            -webkit-text-stroke: 2px rgba(255,255,255,0.8);
-            line-height: 1;
-            margin-bottom: 0.5rem;
-            text-shadow: 0 0 20px rgba(255,255,255,0.1);
-        }
-        .time-label {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            color: rgba(255,255,255,0.5);
-            letter-spacing: 0.1em;
-        }
-        .horizon-btn {
-            padding: 1.2rem 3rem;
-            background: #fff;
-            color: #000;
-            border: none;
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 700;
-            text-transform: uppercase;
-            font-size: 1rem;
-            letter-spacing: 0.1em;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        .horizon-btn:hover {
-            background: var(--shimmer-color);
-            box-shadow: 0 0 30px rgba(255, 90, 196, 0.5);
-            color: #fff;
-        }
-
-        /* --- SIGHTINGS --- */
-        .sightings-section {
-            width: 100%; padding: 5rem 0; position: relative; z-index: 60;
-        }
-        .sightings-grid {
-            display: grid; grid-template-columns: repeat(4, 1fr);
-            width: 100%; opacity: 0.8;
-        }
-        .sighting-item {
-            aspect-ratio: 1/1; background: #111; border: 1px solid rgba(255,255,255,0.05);
-            display: flex; align-items: center; justify-content: center;
-            position: relative; overflow: hidden;
-        }
-        .sighting-img {
-            width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(1.2);
-            transition: all 0.3s ease;
-        }
-        .sighting-item:hover .sighting-img { filter: grayscale(0%); transform: scale(1.05); }
-
-        /* VISION SECTION */
-        .vision-section {
-            position: relative; width: 100%; height: 80vh; overflow: hidden;
-            display: flex; align-items: center; justify-content: center;
-            z-index: 60; background: #000;
-        }
-        .vision-bg {
-            position: absolute; top: -20%; left: 0; width: 100%; height: 140%;
-            background-image: url('img/Parallax-image.jpg'); 
-            background-size: cover; background-position: center; opacity: 0.4; will-change: transform;
-        }
-        .vision-content { position: relative; z-index: 2; text-align: center; mix-blend-mode: hard-light; }
-        .vision-title {
-            font-family: 'Syne', sans-serif; font-size: clamp(3rem, 10vw, 8rem);
-            font-weight: 800; line-height: 0.9; text-transform: uppercase; color: #fff;
-        }
-        .vision-subtitle {
-            font-family: 'Space Grotesk', sans-serif; font-size: 1rem;
-            letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.8);
-            margin-top: 1rem;
-        }
-
-        /* MARQUEE */
-        .marquee-container {
-            width: 100%; background: transparent; padding: 4rem 0; overflow: hidden;
-            position: relative; z-index: 60; border-top: 1px solid rgba(255,255,255,0.1);
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-        }
-        .marquee-content { display: flex; width: fit-content; animation: scrollText 20s linear infinite; }
-        .marquee-item {
-            font-family: 'Syne', sans-serif; font-size: 5rem; font-weight: 800;
-            text-transform: uppercase; white-space: nowrap; padding: 0 4rem; 
-            color: #ff5ac4; transition: color 0.3s ease;
-        }
-        .marquee-container:hover .marquee-item { color: #fff; }
-
-        /* PROTOCOL */
-        .protocol-section {
-            width: 100%; padding: 5rem 2rem; box-sizing: border-box;
-            background: var(--bg-color); position: relative; z-index: 60;
-            max-width: 800px; margin: 0 auto;
-        }
-        .protocol-title {
-            font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 700;
-            color: #fff; margin-bottom: 3rem; text-transform: uppercase;
-        }
-        .protocol-item { border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
-        .protocol-header {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 1.5rem 0; cursor: pointer; transition: color 0.3s ease;
-        }
-        .protocol-header:hover { color: var(--shimmer-color); }
-        .protocol-question {
-            font-family: 'Space Grotesk', sans-serif; font-weight: 600;
-            font-size: 1.1rem; margin: 0; text-transform: uppercase;
-        }
-        .protocol-icon { font-size: 1.5rem; transition: transform 0.3s ease; }
-        .protocol-body { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
-        .protocol-answer {
-            padding-bottom: 1.5rem; color: rgba(255, 255, 255, 0.6);
-            font-size: 0.95rem; line-height: 1.6; margin: 0;
-        }
-        .protocol-item.active .protocol-body { max-height: 200px; }
-        .protocol-item.active .protocol-icon { transform: rotate(45deg); color: var(--shimmer-color); }
-
-        /* ACCESS */
-        .access-section {
-            width: 100%; min-height: 60vh; display: flex; flex-direction: column;
-            justify-content: center; align-items: center; padding: 5rem 2rem;
-            background: var(--bg-color); position: relative; z-index: 60;
-            box-sizing: border-box; 
-        }
-        .access-wrapper { max-width: 600px; width: 100%; text-align: center; }
-        .access-title {
-            font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 700;
-            margin: 0 0 1rem 0; background: linear-gradient(to right, #fff, #999);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        }
-        .access-text { color: rgba(255, 255, 255, 0.6); margin-bottom: 3rem; font-size: 1.1rem; }
-        .access-form {
-            display: flex; border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-            padding-bottom: 0.5rem; transition: border-color 0.3s ease;
-            width: 100%;
-        }
-        .access-form:focus-within { border-color: var(--shimmer-color); }
-        .access-input {
-            background: transparent; border: none; color: #fff;
-            font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem;
-            width: 100%; outline: none;
-            min-width: 0; 
-        }
-        .access-btn {
-            background: transparent; border: none; color: #fff; font-size: 1.5rem;
-            cursor: pointer; padding: 0 1rem; transition: color 0.3s ease;
-            flex-shrink: 0;
-        }
-        .access-btn:hover { color: var(--shimmer-color); }
-
-        /* --- UPDATED FOOTER: NEXT GEN --- */
-        .site-footer {
-            width: 100%; 
-            background: var(--bg-color); 
-            color: #fff;
-            border-top: 1px solid transparent;
-            position: relative; 
-            z-index: 60; 
-            padding: 5rem 3rem 2rem 3rem;
-            box-sizing: border-box;
-            overflow: hidden;
-        }
-        /* Glowing Top Border */
-        .site-footer::before {
-            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 1px;
-            background: linear-gradient(90deg, transparent, var(--shimmer-color), transparent);
-            opacity: 0.6;
-        }
-
-        .footer-content {
-            display: grid; 
-            grid-template-columns: 2fr 1fr 1fr 1.5fr; 
-            gap: 4rem; 
-            margin-bottom: 5rem;
-        }
-
-        .footer-brand { display: flex; flex-direction: column; gap: 1.5rem; }
-        .footer-logo {
-            font-family: 'Syne', sans-serif; font-size: 2.5rem; font-weight: 800;
-            margin: 0; color: #fff; letter-spacing: -0.04em; line-height: 1;
-        }
-        .footer-tagline {
-            font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem;
-            color: rgba(255, 255, 255, 0.5); text-transform: uppercase; letter-spacing: 0.1em;
-            line-height: 1.6; margin: 0;
-        }
-        .footer-copy {
-            font-family: 'Courier Prime', monospace; font-size: 0.75rem; 
-            color: rgba(255, 255, 255, 0.3); margin-top: auto;
-        }
-
-        .footer-col { display: flex; flex-direction: column; gap: 1rem; }
-        .footer-heading {
-            font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
-            color: #fff; margin: 0 0 0.5rem 0; text-transform: uppercase; letter-spacing: 0.05em;
-        }
-        .footer-link {
-            font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem;
-            color: rgba(255, 255, 255, 0.5); text-decoration: none;
-            transition: color 0.3s ease; width: fit-content;
-        }
-        .footer-link:hover { color: var(--shimmer-color); text-shadow: 0 0 10px rgba(255, 90, 196, 0.4); }
-
-        /* Status Indicator */
-        .status-indicator {
-            display: flex; align-items: center; gap: 0.8rem;
-            font-family: 'Courier Prime', monospace; font-size: 0.85rem; 
-            color: var(--shimmer-color);
-            background: rgba(255, 90, 196, 0.05);
-            border: 1px solid rgba(255, 90, 196, 0.1);
-            padding: 0.5rem 1rem; border-radius: 4px; width: fit-content;
-        }
-        .status-dot {
-            width: 8px; height: 8px; background: var(--shimmer-color);
-            border-radius: 50%; box-shadow: 0 0 10px var(--shimmer-color);
-            animation: pulse 2s infinite;
-        }
-        .footer-location {
-            font-family: 'Courier Prime', monospace; font-size: 0.8rem;
-            color: rgba(255, 255, 255, 0.4); line-height: 1.6; margin: 0;
-        }
-
-        /* Large Bottom Watermark */
-        .footer-bottom {
-            width: 100%; border-top: 1px solid rgba(255, 255, 255, 0.05);
-            padding-top: 2rem; text-align: center;
-        }
-        .watermark-text {
-            font-family: 'Syne', sans-serif; font-size: clamp(3rem, 12vw, 10rem);
-            font-weight: 800; line-height: 0.8;
-            color: #ffffff; margin: 0;
-            user-select: none; pointer-events: none;
-        }
-
-        /* ANIMATIONS */
-        @keyframes shimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
-        @keyframes drop { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
-        @keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
-        @keyframes scrollText { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-
-        /* --------------------------------- */
-        /* --- DESKTOP SPECIFIC OVERRIDES --- */
-        /* --------------------------------- */
-        @media (min-width: 901px) {
-            .img-wrapper {
-                display: grid; /* Stack images */
-                place-items: center;
-                overflow: visible; /* Allow hover zoom to go outside bounds */
-                scroll-snap-type: none; /* Disable scroll logic */
-            }
-
-            .product-img {
-                grid-area: 1 / 1; /* All images in same cell */
-                min-width: auto;
-                width: 100%;
-                opacity: 0; /* Hidden by default */
-                transition: opacity 0.4s ease, transform 0.5s ease;
-                pointer-events: none;
-            }
-
-            .product-img.active {
-                opacity: 1;
-                pointer-events: auto;
-                z-index: 2;
-                position: relative;
-            }
-
-            .product-card:hover .product-img.active {
-                transform: scale(1.08) rotate(-3deg);
-            }
-        }
-
-        /* --------------------------------- */
-        /* --- MOBILE SPECIFIC STYLES --- */
-        /* --------------------------------- */
-        @media (max-width: 1100px) {
-            .product-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
-            .sightings-grid { grid-template-columns: repeat(2, 1fr); }
-        }
-
-        @media (max-width: 900px) {
-            .nav-header { padding: 1.5rem; }
-            
-            /* Responsive Product Grid */
-            .best-sellers { height: auto; min-height: 100vh; padding: 120px 0 80px 0; }
-            .product-grid { grid-template-columns: 1fr; gap: 5rem; width: 90%; }
-            .section-title { display: none; }
-            .section-title-right { display: none; }
-            
-            /* Typography Scale */
-            .marquee-item { font-size: 3rem; }
-            .access-title { font-size: 2rem; }
-            .access-section { padding: 3rem 1.5rem; min-height: 50vh; }
-            
-            /* Buttons always visible on mobile */
-            .product-card .buy-btn { 
-                opacity: 1 !important; 
-                transform: translateY(0) !important; 
-                pointer-events: auto;
-                background: rgba(255,255,255,0.05); 
-            }
-
-            /* Thumbnails visible on mobile */
-            .thumbs-row {
-                opacity: 1; 
-                transform: translateY(0);
-                margin-top: 0;
-            }
-
-            /* --- FIXED MOBILE CART (UPDATED) --- */
-            .nav-links-container { position: relative; } 
-            
-            .cart-dropdown {
-                position: fixed; /* Fixed to viewport */
-                top: 80px; /* Clear header */
-                left: 50%;
-                transform: translateX(-50%) scale(0.98) translateY(-10px); /* Centered + hidden state */
-                right: auto;
-                width: 90%; 
-                max-width: 400px; 
-                height: auto;
-                max-height: 70vh; 
-                background: var(--glass-bg);
-                border: 1px solid var(--border-color);
-                border-radius: 12px;
-                padding: 1.5rem;
-                z-index: 200;
-            }
-
-            .cart-dropdown.open {
-                transform: translateX(-50%) scale(1) translateY(0); /* Centered + visible state */
-            }
-
-            /* --- COMPACT TIMELINE (UPDATED) --- */
-            .timeline-section {
-                padding: 4rem 1.5rem; /* Increased side padding */
-            }
-            .timeline-container {
-                width: 100%; 
-                padding-left: 1.5rem;
-                gap: 2rem;
-            }
-            .timeline-year {
-                font-size: 2.5rem;
-            }
-            .timeline-node::before {
-                left: -1.9rem; /* Re-align dot */
-                top: 1.5rem;
-            }
-
-            /* --- UPDATED MOBILE FOOTER (STRUCTURED) --- */
-            .site-footer { 
-                padding: 4rem 1.5rem 6rem 1.5rem; 
-            }
-            .footer-content { 
-                grid-template-columns: 1fr 1fr; /* 2 Column Grid for Links */
-                gap: 3rem 1rem; 
-                text-align: left;
-            }
-            
-            /* Brand & Status span full width */
-            .footer-brand { 
-                grid-column: 1 / -1; 
-                align-items: center; 
-                text-align: center;
-                margin-bottom: 1rem;
-            }
-            .footer-col:last-child { /* Status Section */
-                grid-column: 1 / -1; 
-                align-items: center; 
-                text-align: center;
-                margin-top: 1rem;
-            }
-
-            /* Links are side-by-side */
-            .footer-col { 
-                align-items: flex-start; /* Align links to left */
-                padding-left: 1rem;
-            }
-            
-            .footer-logo { font-size: 3rem; margin-bottom: 0.5rem; }
-            .footer-link { font-size: 1rem; padding: 0.5rem 0; } /* Larger touch targets */
-            
-            /* Watermark Fix */
-            .footer-bottom {
-                padding-bottom: 2rem;
-            }
-            .watermark-text { 
-                font-size: 12vw; 
-                opacity: 0.1; 
-                line-height: 1;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="cult-mode">
+
+    <div class="noise-overlay"></div>
+    <div class="scanline"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-circle" id="cursorCircle"></div>
+
+    <div class="gateway-screen" id="gateway">
+        <div class="gateway-content">
+            <h1 class="gateway-logo">flipper.</h1>
+            <p class="gateway-status">ESTABLISHING SECURE CONNECTION...</p>
+            <button class="gateway-btn" id="enterBtn" data-value="[ ENTER THE VOID ]">[ ENTER THE VOID ]</button>
+        </div>
+    </div>
 
     <nav class="nav-header" id="navHeader">
-        <a href="#" class="nav-logo">flipper.</a>
+        <a href="index.html" class="nav-logo" data-value="flipper.">flipper.</a>
         <div class="nav-links-container">
-            <a href="#" class="nav-link">Shop</a>
-            <button class="nav-link" id="cartBtn">Cart (0)</button>
+            <a href="index.html" class="nav-link" data-value="SUPPLY">SUPPLY</a>
+            <button class="nav-link" id="cartBtn" data-value="CACHE (0)">CACHE (0)</button>
 
             <div class="cart-dropdown" id="cartDropdown">
                 <div class="cart-header">
-                    <h3 class="cart-title">Shopping Cart</h3>
-                    <button class="close-cart-text" id="closeCartBtn">CLOSE</button>
+                    <h3 class="cart-title">CACHE CONTENTS</h3>
+                    <button class="close-cart-text" id="closeCartBtn">ABORT</button>
                 </div>
-                
                 <div class="cart-items" id="cartItems">
-                    <div class="empty-msg">Your cart is empty.</div>
+                    <div class="empty-msg">CACHE IS EMPTY. ACQUIRE ASSETS.</div>
                 </div>
-
                 <div class="cart-footer">
                     <div class="total-row">
-                        <span>Total</span>
+                        <span>VALUE</span>
                         <span id="cartTotal">$0.00</span>
                     </div>
-                    <button class="checkout-btn">Proceed to Checkout</button>
+                    <button class="checkout-btn" data-value="INITIATE TRANSFER">INITIATE TRANSFER</button>
                 </div>
             </div>
         </div>
@@ -1051,12 +55,12 @@
     </div>
 
     <div class="scroll-wrapper" id="scrollIndicator">
-        <span class="scroll-text">scroll</span>
+        <span class="scroll-text">descent</span>
         <div class="scroll-line"></div>
     </div>
 
     <section class="best-sellers">
-        <h2 class="section-title">best seller.</h2>
+        <h2 class="section-title">CURRENT ISSUE.</h2>
         <div class="product-grid">
             
             <div class="product-card" data-id="1" data-name="Corteiz Air Max 95" data-price="555.00" data-img="img/Best-seller-1.png">
@@ -1075,7 +79,7 @@
                 <div class="product-info">
                     <h2 class="product-name">Corteiz Air Max 95</h2>
                     <p class="product-price">$555.00</p>
-                    <button class="buy-btn">Add to Cart</button>
+                    <button class="buy-btn" data-value="SECURE ASSET">SECURE ASSET</button>
                 </div>
             </div>
 
@@ -1095,7 +99,7 @@
                 <div class="product-info">
                     <h2 class="product-name">Air Force 1 '07 JA</h2>
                     <p class="product-price">$125.00</p>
-                    <button class="buy-btn">Add to Cart</button>
+                    <button class="buy-btn" data-value="SECURE ASSET">SECURE ASSET</button>
                 </div>
             </div>
 
@@ -1115,7 +119,7 @@
                 <div class="product-info">
                     <h2 class="product-name">Nike Mind 001</h2>
                     <p class="product-price">$95.00</p>
-                    <button class="buy-btn">Add to Cart</button>
+                    <button class="buy-btn" data-value="SECURE ASSET">SECURE ASSET</button>
                 </div>
             </div>
 
@@ -1123,28 +127,28 @@
     </section>
 
     <section class="archive-section">
-        <h2 class="section-title-right">the archive.</h2>
+        <h2 class="section-title-right">classified.</h2>
         <div class="product-grid">
             <div class="archive-card">
                 <div class="img-wrapper" style="opacity: 0.5;">
                     <img src="img/Best-seller-1.png" class="product-img active" style="filter: grayscale(100%);">
                 </div>
-                <h2 class="product-name" style="font-size: 1rem; color: #999;">Project Alpha</h2>
-                <span class="archive-status">TERMINATED 2023</span>
+                <h2 class="product-name" style="font-size: 1rem; color: #555;" data-value="Sub-Project A">Sub-Project A</h2>
+                <span class="archive-status">REDACTED</span>
             </div>
             <div class="archive-card">
                 <div class="img-wrapper" style="opacity: 0.5;">
                     <img src="img/Best-seller-2.png" class="product-img active" style="filter: grayscale(100%);">
                 </div>
-                <h2 class="product-name" style="font-size: 1rem; color: #999;">Proto-Type 00</h2>
-                <span class="archive-status">TERMINATED 2022</span>
+                <h2 class="product-name" style="font-size: 1rem; color: #555;" data-value="Proto-Type 00">Proto-Type 00</h2>
+                <span class="archive-status">SEIZED</span>
             </div>
             <div class="archive-card">
                 <div class="img-wrapper" style="opacity: 0.5;">
                     <img src="img/Best-seller-3.png" class="product-img active" style="filter: grayscale(100%);">
                 </div>
-                <h2 class="product-name" style="font-size: 1rem; color: #999;">Core Shell</h2>
-                <span class="archive-status">TERMINATED 2021</span>
+                <h2 class="product-name" style="font-size: 1rem; color: #555;" data-value="Core Shell">Core Shell</h2>
+                <span class="archive-status">BURNED</span>
             </div>
         </div>
     </section>
@@ -1152,32 +156,29 @@
     <section class="vision-section" id="visionSection">
         <div class="vision-bg" id="visionBg"></div>
         <div class="vision-content">
-            <h2 class="vision-title">Defining<br>Culture.</h2>
-            <p class="vision-subtitle">Not for everyone.</p>
+            <h2 class="vision-title" data-value="CULTURE IS">CULTURE IS<br>CONTROL.</h2>
+            <p class="vision-subtitle">WE ARE THE GLITCH.</p>
         </div>
     </section>
 
     <section class="manifesto-section">
-        <h2 class="manifesto-title">ORIGIN // 001</h2>
+        <h2 class="manifesto-title" data-value="MANIFESTO // 001">MANIFESTO // 001</h2>
         <div class="manifesto-text">
-            We didn't start in a boardroom. We started in the margins. <br><br>
-            Flipper began as an experiment in 2021—a reaction against mass-produced noise. 
-            We wanted gear that spoke the language of the underground. 
-            What started as 50 pairs of shoes in a basement has become a global signal for those who know.
+            Standardization is the enemy. <br><br>
+            Flipper is not a brand; it is a frequency. We operate in the shadows of the mainstream, fabricating armor for the urban dystopia.
             <br><br>
-            We don't look back, but we never forget where we came from.
+            If you found this, you were looking.
             <br><br>
-            <strong style="color: var(--shimmer-color);">// Welcome to the resistance.</strong>
+            <strong style="color: var(--shimmer-color);">// END TRANSMISSION.</strong>
         </div>
     </section>
 
     <section class="timeline-section">
         <div class="timeline-container">
-            
             <div class="timeline-node">
                 <div class="timeline-header">
                     <div class="timeline-info">
-                        <h3 class="timeline-year">2024</h3>
+                        <h3 class="timeline-year" data-value="2024">2024</h3>
                         <span class="timeline-subtitle">The Protocol Launch</span>
                     </div>
                     <span class="timeline-icon">+</span>
@@ -1186,12 +187,11 @@
                     <p class="timeline-desc">Standardizing the resistance. The new era begins with global synchronization and encrypted drops.</p>
                 </div>
             </div>
-
             <div class="timeline-node">
                 <div class="timeline-header">
                     <div class="timeline-info">
-                        <h3 class="timeline-year">2023</h3>
-                        <span class="timeline-subtitle">Global Expansion</span>
+                        <h3 class="timeline-year" data-value="2023">2023</h3>
+                        <span class="timeline-subtitle">Cell Expansion</span>
                     </div>
                     <span class="timeline-icon">+</span>
                 </div>
@@ -1199,12 +199,11 @@
                     <p class="timeline-desc">The network grows. First international safehouse established in Shibuya, Tokyo. Membership doubles overnight.</p>
                 </div>
             </div>
-
             <div class="timeline-node">
                 <div class="timeline-header">
                     <div class="timeline-info">
-                        <h3 class="timeline-year">2021</h3>
-                        <span class="timeline-subtitle">First Drop</span>
+                        <h3 class="timeline-year" data-value="2021">2021</h3>
+                        <span class="timeline-subtitle">Signal 001</span>
                     </div>
                     <span class="timeline-icon">+</span>
                 </div>
@@ -1212,34 +211,19 @@
                     <p class="timeline-desc">50 pairs. No marketing. Zero noise. Sold out in 4 seconds. The signal was received.</p>
                 </div>
             </div>
-
-            <div class="timeline-node">
-                <div class="timeline-header">
-                    <div class="timeline-info">
-                        <h3 class="timeline-year">2020</h3>
-                        <span class="timeline-subtitle">Concept Phase</span>
-                    </div>
-                    <span class="timeline-icon">+</span>
-                </div>
-                <div class="timeline-body">
-                    <p class="timeline-desc">The initial signal. Encrypted channels established. Flipper is born in the dark.</p>
-                </div>
-            </div>
-
         </div>
     </section>
 
     <section class="marquee-container">
         <div class="marquee-content">
-            <span class="marquee-item">Limited Quantity — Worldwide Shipping — No Restocks — </span>
-            <span class="marquee-item">Limited Quantity — Worldwide Shipping — No Restocks — </span>
-            <span class="marquee-item">Limited Quantity — Worldwide Shipping — No Restocks — </span>
-            <span class="marquee-item">Limited Quantity — Worldwide Shipping — No Restocks — </span>
+            <span class="marquee-item">DO NOT SLEEP — EYES OPEN — SECURE THE BAG — </span>
+            <span class="marquee-item">DO NOT SLEEP — EYES OPEN — SECURE THE BAG — </span>
+            <span class="marquee-item">DO NOT SLEEP — EYES OPEN — SECURE THE BAG — </span>
         </div>
     </section>
 
     <section class="sightings-section">
-        <h2 class="section-title">sightings.</h2>
+        <h2 class="section-title">EVIDENCE.</h2>
         <div class="sightings-grid">
             <div class="sighting-item"><img src="img/Best-seller-1.png" class="sighting-img"></div>
             <div class="sighting-item"><img src="img/Best-seller-2.png" class="sighting-img"></div>
@@ -1251,42 +235,48 @@
     <section class="horizon-section">
         <div class="horizon-bg"></div>
         <div class="horizon-content">
-            <h2 class="horizon-title">THE HORIZON</h2>
+            <h2 class="horizon-title" data-value="THE HORIZON">THE HORIZON</h2>
             <p class="horizon-subtitle">PROJECT: OMEGA // INCOMING</p>
-            <div class="countdown-wrapper" id="countdown">
-                </div>
-            <button class="horizon-btn" onclick="document.querySelector('.access-section').scrollIntoView({behavior: 'smooth'})">GET NOTIFIED</button>
+            <div class="countdown-wrapper" id="countdown"></div>
+            
+            <div class="horizon-action-area" id="horizonActionArea">
+                <button class="horizon-btn" id="requestAccessBtn" data-value="REQUEST ACCESS">REQUEST ACCESS</button>
+                
+                <form class="horizon-form" id="horizonForm">
+                    <div class="input-group">
+                        <input type="email" class="horizon-input" placeholder="ENTER FREQUENCY..." required data-value="ENTER FREQUENCY">
+                        <button type="submit" class="horizon-submit-btn" data-value="TRANSMIT">TRANSMIT</button>
+                    </div>
+                </form>
+            </div>
+
         </div>
     </section>
 
     <section class="protocol-section">
-        <h2 class="protocol-title">The Protocol.</h2>
+        <h2 class="protocol-title" data-value="Protocol Manual">Protocol Manual.</h2>
         <div class="protocol-grid">
             <div class="protocol-item">
-                <div class="protocol-header"><h3 class="protocol-question">Shipping & Dispatch</h3><span class="protocol-icon">+</span></div>
+                <div class="protocol-header"><h3 class="protocol-question" data-value="Dispatch Logistics">Dispatch Logistics</h3><span class="protocol-icon">+</span></div>
                 <div class="protocol-body"><p class="protocol-answer">Global priority dispatch. Orders processed within 24 hours. Standard transit: 3-5 business days.</p></div>
             </div>
             <div class="protocol-item">
-                <div class="protocol-header"><h3 class="protocol-question">Returns Policy</h3><span class="protocol-icon">+</span></div>
+                <div class="protocol-header"><h3 class="protocol-question" data-value="Refund Protocol">Refund Protocol</h3><span class="protocol-icon">+</span></div>
                 <div class="protocol-body"><p class="protocol-answer">All sales are final. We accept returns only for defects verified upon arrival.</p></div>
             </div>
             <div class="protocol-item">
-                <div class="protocol-header"><h3 class="protocol-question">Authenticity</h3><span class="protocol-icon">+</span></div>
+                <div class="protocol-header"><h3 class="protocol-question" data-value="Verification">Verification</h3><span class="protocol-icon">+</span></div>
                 <div class="protocol-body"><p class="protocol-answer">Verified direct from source. Every item comes with a digital certificate.</p></div>
-            </div>
-            <div class="protocol-item">
-                <div class="protocol-header"><h3 class="protocol-question">Sizing Guide</h3><span class="protocol-icon">+</span></div>
-                <div class="protocol-body"><p class="protocol-answer">Fits true to size. Size up for an oversized aesthetic.</p></div>
             </div>
         </div>
     </section>
 
     <section class="access-section">
         <div class="access-wrapper">
-            <h2 class="access-title">Secure Your Spot.</h2>
-            <p class="access-text">Join the priority list. Be the first to access the next drop.</p>
+            <h2 class="access-title" data-value="JOIN THE CULT">JOIN THE CULT.</h2>
+            <p class="access-text">Secure your position in the hierarchy. Early access to the next drop.</p>
             <form class="access-form">
-                <input type="email" class="access-input" placeholder="Enter Email Address" required>
+                <input type="email" class="access-input" placeholder="ENCRYPTED EMAIL" required>
                 <button type="submit" class="access-btn">→</button>
             </form>
         </div>
@@ -1295,32 +285,32 @@
     <footer class="site-footer">
         <div class="footer-content">
             <div class="footer-brand">
-                <h2 class="footer-logo">flipper.</h2>
+                <h2 class="footer-logo" data-value="flipper.">flipper.</h2>
                 <p class="footer-tagline">DEFINING CULTURE.<br>NOT FOR EVERYONE.</p>
                 <span class="footer-copy">© 2024 Flipper Inc. // EST. 2021</span>
             </div>
             
             <div class="footer-col">
-                <h4 class="footer-heading">PROTOCOL</h4>
-                <a href="#" class="footer-link">Shipping</a>
-                <a href="#" class="footer-link">Returns</a>
-                <a href="#" class="footer-link">Sizing</a>
+                <h4 class="footer-heading" data-value="PROTOCOL">PROTOCOL</h4>
+                <a href="shipping.html" class="footer-link" data-value="SHIPPING">Shipping</a>
+                <a href="returns.html" class="footer-link" data-value="RETURNS">Returns</a>
+                <a href="sizing.html" class="footer-link" data-value="SIZING">Sizing</a>
             </div>
 
             <div class="footer-col">
-                <h4 class="footer-heading">NETWORK</h4>
-                <a href="#" class="footer-link">Instagram</a>
-                <a href="#" class="footer-link">Twitter</a>
-                <a href="#" class="footer-link">Discord</a>
+                <h4 class="footer-heading" data-value="NETWORK">NETWORK</h4>
+                <a href="#" class="footer-link" data-value="INSTAGRAM">Instagram</a>
+                <a href="#" class="footer-link" data-value="TWITTER">Twitter</a>
+                <a href="#" class="footer-link" data-value="DISCORD">Discord</a>
             </div>
 
             <div class="footer-col">
-                <h4 class="footer-heading">STATUS</h4>
+                <h4 class="footer-heading" data-value="STATUS">STATUS</h4>
                 <div class="status-indicator">
                     <span class="status-dot"></span>
                     <span>SYSTEM ONLINE</span>
                 </div>
-                <p class="footer-location">SECURE CONNECTION<br>ENCRYPTED</p>
+                <p class="footer-location">SECURE CONNECTION<br>NODE: CASABLANCA</p>
             </div>
         </div>
         <div class="footer-bottom">
@@ -1328,305 +318,6 @@
         </div>
     </footer>
 
-    <script>
-        /* --- STATE --- */
-        let cart = [];
-
-        /* --- ELEMENTS --- */
-        const els = {
-            cartBtn: document.getElementById('cartBtn'),
-            closeCartBtn: document.getElementById('closeCartBtn'),
-            cartDropdown: document.getElementById('cartDropdown'),
-            cartItems: document.getElementById('cartItems'),
-            cartTotal: document.getElementById('cartTotal'),
-            buyBtns: document.querySelectorAll('.buy-btn'),
-            mainLogo: document.getElementById('mainLogo'),
-            scrollIndicator: document.getElementById('scrollIndicator'),
-            navHeader: document.getElementById('navHeader'),
-            visionBg: document.getElementById('visionBg'),
-            visionSection: document.getElementById('visionSection')
-        };
-
-        /* --- IMAGE SWITCHER LOGIC --- */
-        window.switchImg = (thumb) => {
-            const card = thumb.closest('.product-card');
-            
-            // 1. Get index of clicked thumbnail
-            const thumbIndex = Array.from(thumb.parentElement.children).indexOf(thumb);
-            
-            // 2. Desktop Logic: Toggle 'active' class
-            const images = card.querySelectorAll('.img-wrapper .product-img');
-            images.forEach(img => img.classList.remove('active'));
-            if(images[thumbIndex]) images[thumbIndex].classList.add('active');
-
-            // 3. Mobile Logic: Scroll to correct slide
-            const wrapper = card.querySelector('.img-wrapper');
-            const width = wrapper.offsetWidth;
-            wrapper.scrollTo({
-                left: width * thumbIndex,
-                behavior: 'smooth'
-            });
-            
-            // 4. Update Thumbnails active state
-            card.querySelectorAll('.thumb-img').forEach(t => t.classList.remove('active'));
-            thumb.classList.add('active');
-        };
-
-        /* --- CART LOGIC --- */
-        
-        function toggleCart(forceOpen = false) {
-            const isOpen = els.cartDropdown.classList.contains('open');
-            
-            if (forceOpen || !isOpen) {
-                // Open Cart
-                els.cartDropdown.classList.add('open');
-                els.cartBtn.classList.add('active');
-            } else {
-                // Close Cart
-                els.cartDropdown.classList.remove('open');
-                els.cartBtn.classList.remove('active');
-            }
-        }
-
-        function closeCart() {
-            els.cartDropdown.classList.remove('open');
-            els.cartBtn.classList.remove('active');
-        }
-
-        function updateCart() {
-            const count = cart.reduce((acc, item) => acc + item.qty, 0);
-            els.cartBtn.textContent = `Cart (${count})`;
-
-            const total = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
-            els.cartTotal.textContent = `$${total.toFixed(2)}`;
-
-            els.cartItems.innerHTML = '';
-            
-            if (cart.length === 0) {
-                els.cartItems.innerHTML = '<div class="empty-msg">Your cart is empty.</div>';
-                return;
-            }
-
-            cart.forEach(item => {
-                const itemEl = document.createElement('div');
-                itemEl.classList.add('cart-item');
-                itemEl.innerHTML = `
-                    <img src="${item.img}" class="cart-img" alt="${item.name}">
-                    <div class="cart-details">
-                        <h4 class="cart-name">${item.name}</h4>
-                        <p class="cart-price">$${item.price}</p>
-                        <div class="qty-selector">
-                            <button class="qty-btn" onclick="updateQty(${item.id}, -1)">-</button>
-                            <span class="qty-val">${item.qty}</span>
-                            <button class="qty-btn" onclick="updateQty(${item.id}, 1)">+</button>
-                        </div>
-                    </div>
-                    <button class="delete-btn" onclick="removeItem(${item.id})">
-                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                            <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
-                            <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
-                        </svg>
-                    </button>
-                `;
-                els.cartItems.appendChild(itemEl);
-            });
-        }
-
-        function addItem(btn) {
-            const card = btn.closest('.product-card');
-            const id = parseInt(card.dataset.id);
-            const exists = cart.find(i => i.id === id);
-
-            // Use data-img as the consistent cart thumbnail
-            const originalImg = card.dataset.img; 
-
-            if (exists) {
-                exists.qty++;
-            } else {
-                cart.push({
-                    id: id,
-                    name: card.dataset.name,
-                    price: parseFloat(card.dataset.price),
-                    img: originalImg, 
-                    qty: 1
-                });
-            }
-
-            const oldText = btn.textContent;
-            btn.textContent = "Added!";
-            btn.style.color = "#ff5ac4";
-            setTimeout(() => { btn.textContent = oldText; btn.style.color = "#fff"; }, 1000);
-
-            updateCart();
-            toggleCart(true); 
-        }
-
-        window.updateQty = (id, change) => {
-            const item = cart.find(i => i.id === id);
-            if (item) {
-                item.qty += change;
-                if (item.qty <= 0) {
-                    if(confirm("Remove this item?")) {
-                        cart = cart.filter(i => i.id !== id);
-                    } else {
-                        item.qty = 1;
-                    }
-                }
-                updateCart();
-            }
-        };
-
-        window.removeItem = (id) => {
-            cart = cart.filter(i => i.id !== id);
-            updateCart();
-        };
-
-        /* --- LISTENERS --- */
-        els.cartBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            toggleCart();
-        });
-
-        els.closeCartBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            closeCart();
-        });
-
-        els.cartDropdown.addEventListener('click', (e) => {
-            e.stopPropagation(); 
-        });
-
-        document.addEventListener('click', (e) => {
-            if (els.cartDropdown.classList.contains('open')) {
-                closeCart();
-            }
-        });
-
-        els.buyBtns.forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                addItem(e.target);
-            });
-        });
-
-        /* --- VISUAL EFFECTS --- */
-        let ticking = false;
-        function updateVisuals(scrollY) {
-            const h = window.innerHeight;
-            
-            // Hero
-            const opacity = Math.max(0, Math.min(1, 1 - (scrollY / (h * 0.4))));
-            if (els.mainLogo) els.mainLogo.style.opacity = opacity;
-            if (els.scrollIndicator) els.scrollIndicator.style.opacity = opacity;
-
-            // Nav
-            if (els.navHeader) {
-                scrollY > (h * 0.3) ? els.navHeader.classList.add('visible') : els.navHeader.classList.remove('visible');
-            }
-
-            // Parallax
-            if (els.visionSection && els.visionBg) {
-                const rect = els.visionSection.getBoundingClientRect();
-                if (rect.top < h && rect.bottom > 0) {
-                    const dist = (h - rect.top) / (h + rect.height);
-                    els.visionBg.style.transform = `translateY(${(dist - 0.5) * 15}%) scale(1.1)`;
-                }
-            }
-        }
-
-        window.addEventListener('scroll', () => {
-            if (!ticking) {
-                window.requestAnimationFrame(() => { updateVisuals(window.scrollY); ticking = false; });
-                ticking = true;
-            }
-        });
-
-        /* --- INIT --- */
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if(entry.isIntersecting) {
-                    entry.target.classList.add('reveal');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.15 });
-
-        document.querySelectorAll('.product-card').forEach(card => observer.observe(card));
-        
-        // Add observation for timeline nodes
-        document.querySelectorAll('.timeline-node').forEach(node => observer.observe(node));
-
-        document.querySelectorAll('.protocol-header').forEach(h => {
-            h.addEventListener('click', () => {
-                const item = h.parentElement;
-                const isActive = item.classList.contains('active');
-                document.querySelectorAll('.protocol-item').forEach(i => i.classList.remove('active'));
-                if (!isActive) item.classList.add('active');
-            });
-        });
-
-        /* --- TIMELINE ACCORDION LOGIC --- */
-        document.querySelectorAll('.timeline-node').forEach(node => {
-            node.addEventListener('click', () => {
-                // Toggle active class
-                node.classList.toggle('active');
-                
-                // Animate height
-                const body = node.querySelector('.timeline-body');
-                if (node.classList.contains('active')) {
-                    body.style.maxHeight = body.scrollHeight + "px";
-                } else {
-                    body.style.maxHeight = 0;
-                }
-                
-                // Optional: Close others (Accordion style)
-                document.querySelectorAll('.timeline-node').forEach(other => {
-                    if (other !== node && other.classList.contains('active')) {
-                        other.classList.remove('active');
-                        other.querySelector('.timeline-body').style.maxHeight = 0;
-                    }
-                });
-            });
-        });
-
-        /* --- COUNTDOWN LOGIC --- */
-        const countdownWrapper = document.getElementById('countdown');
-        // Set date to 3 days from now for demo
-        const dropDate = new Date();
-        dropDate.setDate(dropDate.getDate() + 3); 
-
-        function updateTimer() {
-            const now = new Date().getTime();
-            const distance = dropDate - now;
-
-            if (distance < 0) {
-                countdownWrapper.innerHTML = '<div class="time-val" style="font-size: 2rem; color: #fff; -webkit-text-stroke: 0;">DROP LIVE</div>';
-                return;
-            }
-
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-            const format = (unit, label) => `
-                <div class="time-unit">
-                    <span class="time-val">${unit < 10 ? '0'+unit : unit}</span>
-                    <span class="time-label">${label}</span>
-                </div>
-            `;
-
-            countdownWrapper.innerHTML = 
-                format(days, 'Days') + 
-                format(hours, 'Hours') + 
-                format(minutes, 'Minutes') + 
-                format(seconds, 'Seconds');
-        }
-
-        setInterval(updateTimer, 1000);
-        updateTimer(); // init
-
-        updateVisuals(window.scrollY);
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>

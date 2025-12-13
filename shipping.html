@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Flipper | Shipping Protocol</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Syne:wght@700;800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="cult-mode">
+    <div class="noise-overlay"></div>
+    <div class="scanline"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-circle" id="cursorCircle"></div>
+
+    <nav class="nav-header visible" style="opacity: 1; transform: none; background: var(--bg-color);">
+        <a href="index.html" class="nav-logo" data-value="flipper.">flipper.</a>
+        <div class="nav-links-container">
+            <a href="index.html" class="nav-link" data-value="SUPPLY">SUPPLY</a>
+            <button class="nav-link" id="cartBtn" data-value="CACHE (0)">CACHE (0)</button>
+            <div class="cart-dropdown" id="cartDropdown">
+                <div class="cart-header">
+                    <h3 class="cart-title">CACHE CONTENTS</h3>
+                    <button class="close-cart-text" id="closeCartBtn">ABORT</button>
+                </div>
+                <div class="cart-items" id="cartItems"><div class="empty-msg">CACHE IS EMPTY.</div></div>
+                <div class="cart-footer">
+                    <div class="total-row"><span>VALUE</span><span id="cartTotal">$0.00</span></div>
+                    <button class="checkout-btn" data-value="INITIATE TRANSFER">INITIATE TRANSFER</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        <div class="page-hero">
+            <h1 class="page-title" data-value="SHIPPING PROTOCOL">SHIPPING<br>PROTOCOL</h1>
+            <div class="page-line"></div>
+        </div>
+
+        <div class="text-content">
+            <h3 data-value="01 // DISPATCH TIMELINE">01 // DISPATCH TIMELINE</h3>
+            <p>
+                Execution is key. All assets are processed within 24-48 hours of drop confirmation. 
+                You will receive an encrypted tracking node via email once your package has been handed off to the courier.
+                Do not email us asking "where is my order" before 48 hours have passed.
+            </p>
+
+            <h3 data-value="02 // GLOBAL TRANSIT">02 // GLOBAL TRANSIT</h3>
+            <p>
+                We ship worldwide. Flipper has no borders.
+                <br><br>
+                <strong>DOMESTIC:</strong> 2-4 Business Days via Priority Express.<br>
+                <strong>INTERNATIONAL:</strong> 5-10 Business Days via DHL Express / FedEx.
+            </p>
+
+            <h3 data-value="03 // CUSTOMS & DUTIES">03 // CUSTOMS & DUTIES</h3>
+            <p>
+                The resistance operates globally, but local governments still apply taxes. 
+                International shipments may be subject to import taxes, duties, and customs fees, 
+                which are levied once the package reaches the country of destination. 
+                These fees are the sole responsibility of the recipient.
+            </p>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h2 class="footer-logo">flipper.</h2>
+                <p class="footer-tagline">DEFINING CULTURE.<br>NOT FOR EVERYONE.</p>
+                <span class="footer-copy">© 2024 Flipper Inc. // EST. 2021</span>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-heading">PROTOCOL</h4>
+                <a href="shipping.html" class="footer-link" data-value="SHIPPING">Shipping</a>
+                <a href="returns.html" class="footer-link" data-value="RETURNS">Returns</a>
+                <a href="sizing.html" class="footer-link" data-value="SIZING">Sizing</a>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-heading">NETWORK</h4>
+                <a href="#" class="footer-link" data-value="INSTAGRAM">Instagram</a>
+                <a href="#" class="footer-link" data-value="TWITTER">Twitter</a>
+                <a href="#" class="footer-link" data-value="DISCORD">Discord</a>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-heading">STATUS</h4>
+                <div class="status-indicator"><span class="status-dot"></span><span>SYSTEM ONLINE</span></div>
+                <p class="footer-location">SECURE CONNECTION<br>NODE: CASABLANCA</p>
+            </div>
+        </div>
+        <div class="footer-bottom"><h1 class="watermark-text">FLIPPER</h1></div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
